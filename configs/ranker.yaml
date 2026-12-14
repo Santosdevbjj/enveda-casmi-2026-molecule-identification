@@ -1,0 +1,53 @@
+version: 1
+
+model:
+  type: hist_gradient_boosting
+  random_state: 42
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  min_samples_leaf: 20
+  l2_regularization: 1.0
+
+training:
+  group_column: molecule_id
+  label_column: is_correct
+  negative_sampling:
+    hard_negatives_per_query: 100
+    random_negatives_per_query: 20
+
+features:
+  mass:
+    - abs_mass_error_ppm
+    - min_mass_error_ppm
+    - mean_mass_error_ppm
+    - neutral_mass_std
+    - formula_match
+
+  spectral:
+    - cosine_max
+    - cosine_mean
+    - cosine_top2_mean
+    - neutral_loss_cosine_max
+    - entropy_similarity_max
+    - supporting_spectra
+    - support_ratio
+    - best_library_rank
+
+  structure:
+    - predicted_fingerprint_tanimoto
+    - analog_tanimoto
+    - training_spectrum_count
+    - training_library_count
+    - has_timstof_reference
+
+  query:
+    - query_spectrum_count
+    - positive_spectrum_count
+    - negative_spectrum_count
+    - peak_count_mean
+    - base_peak_intensity_log_mean
+
+calibration:
+  enabled: true
+  method: isotonic

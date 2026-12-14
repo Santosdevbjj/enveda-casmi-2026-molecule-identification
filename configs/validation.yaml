@@ -1,0 +1,47 @@
+version: 1
+
+identity_column: inchikey14
+seed: 42
+
+primary_validation:
+  source_library: enveda-np-examples
+  group_column: inchikey14
+
+scenarios:
+  library:
+    hide_query_spectrum: true
+    remove_target_spectra: false
+    remove_target_candidate: false
+
+  analog:
+    hide_query_spectrum: true
+    remove_target_spectra: true
+    remove_target_candidate: false
+
+  novelty_proxy:
+    hide_query_spectrum: true
+    remove_target_spectra: true
+    remove_target_candidate: true
+    remove_near_analogs:
+      enabled: true
+      fingerprint_radius: 2
+      fingerprint_bits: 2048
+      tanimoto_threshold: 0.90
+
+metrics:
+  - mrr_at_25
+  - top_1_accuracy
+  - recall_at_25
+  - recall_at_100
+  - recall_at_500
+  - median_correct_rank
+  - missing_target_rate
+
+report_by:
+  - scenario
+  - ingest_lib
+  - ionization_mode
+  - adduct
+  - instrument_family
+  - precursor_mass_bin
+  - spectrum_count_bin

@@ -1,0 +1,18 @@
+version: 1
+
+top_k: 25
+output_path: submission.csv
+
+validation:
+  require_all_sample_ids: true
+  require_unique_ids: true
+  reject_nulls: true
+  reject_empty_smiles: true
+  reject_invalid_smiles: true
+  reject_more_than_top_k: true
+  deduplicate_by_tautomer_inchikey14: true
+
+fallback:
+  enabled: true
+  strategy: mass_compatible_prior
+  never_use_unfiltered_global_prior: true

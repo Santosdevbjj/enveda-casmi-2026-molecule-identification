@@ -1,0 +1,53 @@
+version: 1
+
+top_k_submission: 25
+candidate_pool_size: 500
+
+spectrum_cleaning:
+  relative_floor: 0.005
+  max_peaks: 256
+  precursor_tolerance_da: 2.0
+  intensity_transform: sqrt
+  deisotope: false
+
+mass_retrieval:
+  enabled: true
+  ppm_windows:
+    - 5.0
+    - 10.0
+    - 20.0
+    - 50.0
+  minimum_candidates: 500
+  neutral_mass_aggregation: median
+  require_multi_adduct_consistency: true
+
+library_retrieval:
+  enabled: true
+  per_spectrum_top_k: 250
+  final_top_k: 500
+  mz_tolerance_da: 0.02
+  scores:
+    tolerant_cosine: true
+    neutral_loss_cosine: true
+    spectral_entropy: true
+  instrument_priority:
+    timstof: 1.0
+    unknown: 0.7
+    other: 0.5
+
+analog_retrieval:
+  enabled: true
+  spectral_neighbors: 100
+  structural_neighbors_per_hit: 100
+  fingerprint_radius: 2
+  fingerprint_bits: 2048
+  minimum_tanimoto: 0.35
+
+fusion:
+  method: reciprocal_rank_fusion
+  rrf_constant: 60
+  weights:
+    mass: 0.50
+    library: 1.00
+    analog: 0.80
+    fingerprint: 1.00

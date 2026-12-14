@@ -1,0 +1,54 @@
+# Configuração inicial da competição Enveda CASMI 2026.
+# Este arquivo centraliza os parâmetros utilizados pelo baseline.
+
+competition:
+  # Identificador da competição.
+  slug: enveda-CASMI26-molecule-id-mass-spectra
+
+  # Quantidade máxima de candidatos por molécula.
+  max_candidates: 25
+
+  # Métrica principal utilizada na avaliação.
+  target_metric: mrr_at_25
+
+
+data:
+  # Arquivos de entrada.
+  train_path: data/raw/train.parquet
+  test_path: data/raw/test.parquet
+  sample_submission_path: data/raw/sample_submission.csv
+
+  # Proporção de identidades moleculares destinada à validação.
+  # A divisão deve ocorrer por molécula, não por espectro.
+  holdout_fraction: 0.15
+
+  # Semente para garantir a reprodutibilidade dos experimentos.
+  random_seed: 42
+
+  # Coluna utilizada para agrupar registros da mesma identidade molecular.
+  group_column: inchikey14
+
+
+spectra:
+  # Intensidade relativa mínima para considerar um pico.
+  relative_intensity_floor: 0.01
+
+  # Limite máximo de picos considerados por espectro.
+  max_peaks: 128
+
+  # Tolerância em partes por milhão para comparação de m/z do precursor.
+  precursor_tolerance_ppm: 10
+
+  # Largura dos intervalos utilizados na discretização de m/z.
+  mz_bin_width: 0.01
+
+
+validation:
+  # Unidade de separação entre treino e validação.
+  split_unit: molecular_identity
+
+  # Impede que a mesma identidade estrutural apareça nos dois conjuntos.
+  forbid_structure_overlap: true
+
+  # Permite analisar os resultados separadamente por biblioteca de origem.
+  report_by_library: true

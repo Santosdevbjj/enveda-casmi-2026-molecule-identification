@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enveda-casmi-2026"
+version = "0.1.0"
+description = "Reproducible research pipeline for Enveda CASMI 2026"
+requires-python = ">=3.12"
+
+dependencies = [
+    "numpy>=2.2",
+    "pandas>=3.0",
+    "pyarrow>=23.0",
+    "scikit-learn>=1.7",
+    "rdkit>=2025.9",
+    "joblib>=1.4",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=7.0",
+]
+
+notebooks = [
+    "matplotlib>=3.10",
+    "jupyter>=1.0",
+    "ipykernel>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+markers = [
+    "unit: testes unitários",
+    "integration: testes de integração",
+    "slow: testes que podem exigir mais tempo ou recursos",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["casmi"]
+omit = [
+    "*/tests/*",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+precision = 2
+exclude_also = [
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]

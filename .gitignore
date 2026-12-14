@@ -1,0 +1,239 @@
+# ============================================================
+# GIT — diretórios internos de controle de versão
+# ============================================================
+
+.git/
+.hg/
+.svn/
+
+
+# ============================================================
+# PYTHON — interpretador, caches e ambientes virtuais
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.venv/
+venv/
+env/
+
+.python-version
+
+.tox/
+.nox/
+
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.hypothesis/
+
+.site-packages/
+site-packages/
+
+*.egg-info/
+.eggs/
+
+build/
+dist/
+
+
+# ============================================================
+# TESTES E COBERTURA DE CÓDIGO
+# ============================================================
+
+.coverage
+.coverage.*
+coverage.xml
+coverage/
+htmlcov/
+
+
+# ============================================================
+# NOTEBOOKS
+# ============================================================
+
+.ipynb_checkpoints/
+
+
+# ============================================================
+# LOGS, ARQUIVOS TEMPORÁRIOS E CACHE
+# ============================================================
+
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+.cache/
+cache/
+tmp/
+temp/
+
+
+# ============================================================
+# DADOS DA COMPETIÇÃO — NÃO VERSIONAR
+# ============================================================
+
+# Diretórios locais de dados.
+/data/raw/
+/data/interim/
+/data/processed/
+
+# Preservar os marcadores dos diretórios vazios.
+!/data/raw/.gitkeep
+!/data/interim/.gitkeep
+!/data/processed/.gitkeep
+
+# Formatos de dados e tabelas.
+*.parquet
+*.feather
+*.arrow
+
+# Arquivos específicos da competição.
+molecules_ref.parquet
+train.parquet
+test.parquet
+train_5k_molecules.parquet
+train_100k_spectra.parquet
+sample_20k.parquet
+
+# Submissões.
+submission*.csv
+sample_submission*.csv
+
+
+# ============================================================
+# MODELOS, PESOS E ARTEFATOS DE MACHINE LEARNING
+# ============================================================
+
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.pickle
+*.model
+*.bin
+
+# Artefatos de experimentos.
+mlruns/
+wandb/
+lightning_logs/
+tensorboard/
+
+
+# ============================================================
+# AUDITORIAS E ARQUIVOS GERADOS
+# ============================================================
+
+# Arquivos de auditoria química.
+chemistry_audit_rows.csv
+/artifacts/chemistry_audit/chemistry_audit_rows.csv
+
+# Exportações completas do projeto.
+projeto_completo.txt
+/projeto.zip
+
+
+# ============================================================
+# AMBIENTE LOCAL, VARIÁVEIS E CREDENCIAIS
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+credentials.json
+secrets.json
+
+
+# ============================================================
+# SISTEMAS OPERACIONAIS
+# ============================================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+
+Thumbs.db
+desktop.ini
+
+
+# ============================================================
+# IDEs E EDITORES
+# ============================================================
+
+.idea/
+.vscode/
+
+
+# ============================================================
+# FRONT-END E FRAMEWORKS JAVASCRIPT
+# ============================================================
+
+node_modules/
+
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+
+.npm/
+.yarn/
+.pnpm-store/
+
+
+# ============================================================
+# INFRAESTRUTURA E DEVOPS
+# ============================================================
+
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+
+# ============================================================
+# ARQUIVOS LOCAIS EXPLICITAMENTE EXCLUÍDOS
+# ============================================================
+
+# Scripts auxiliares locais que não devem ser enviados.
+extract_tautomer_mismatches.py
+exportar_projeto.py
+
+
+# ============================================================
+# ARQUIVOS DE CONFIGURAÇÃO LOCAL
+# ============================================================
+
+# Configurações específicas da máquina.
+local_settings.py
+config.local.py
+
+# ============================================================
+# RESULTADOS EXPERIMENTAIS — PUBLICAÇÃO SELETIVA
+# ============================================================
+
+# Artefatos gerados por auditorias e análises.
+# Resultados relevantes serão documentados em Markdown.
+/artifacts
+/outputs/
